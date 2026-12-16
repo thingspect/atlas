@@ -55,10 +55,10 @@ func TestGenerateWebToken(t *testing.T) {
 		t.Run(fmt.Sprintf("Can generate %+v", test), func(t *testing.T) {
 			t.Parallel()
 
-			res, exp, err := GenerateWebToken(test.inpKey, &api.User{
+			res, exp, err := GenerateWebToken(test.inpKey, api.User_builder{
 				Id: test.inpUserID, OrgId: test.inpOrgID,
 				Role: api.Role_BUILDER,
-			})
+			}.Build())
 			t.Logf("res, exp, err: %v, %+v, %#v", res, exp, err)
 			require.GreaterOrEqual(t, len(res), test.resMinLen)
 			if exp != nil {

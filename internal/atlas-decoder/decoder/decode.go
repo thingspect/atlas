@@ -42,7 +42,7 @@ func (dec *Decoder) decodeMessages() {
 
 		// Trace IDs have been authenticated and are safe to copy.
 		var traceID uuid.UUID
-		copy(traceID[:], dIn.GetTraceId())
+		_ = copy(traceID[:], dIn.GetTraceId())
 
 		// Set up logging fields.
 		logger := alog.
