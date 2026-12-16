@@ -1,6 +1,6 @@
 FROM golang:1-alpine
 
-ARG PROTOC_VERSION=36.2
+ARG PROTOC_VERSION=37.0
 
 RUN apk update && apk upgrade
 RUN apk add --no-cache git make curl unzip
